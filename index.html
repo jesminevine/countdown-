@@ -63,6 +63,11 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
 .side-name{font-size:clamp(12px,min(1.55vw,2.3vh),25px)}
 .sidebar .side-name{white-space:normal}
 #greet small{font-size:.35em;display:block}
+#end,#black{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity 2s}
+#end{z-index:50;background:rgba(3,5,20,.92);display:flex;align-items:center;justify-content:center;text-align:center;padding:5vw;color:#ffd700;font-family:inherit;font-weight:bold;font-size:clamp(36px,7vw,130px);line-height:1.15;text-shadow:0 2px 6px #000,0 0 24px #b8860b}
+#end small{display:block;font-size:.45em;margin-top:1em}
+#black{z-index:60;background:#000;transition-duration:8s}
+#end.on,#black.on{opacity:1}
 </style>
 </head>
 <body>
@@ -103,9 +108,20 @@ const pad=n=>String(n).padStart(2,'0');
 const parts=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(pad)};
 const $=id=>document.getElementById(id);
 const HOLD=180000; // greeting stays 3 minutes, then the next country moves up
-const offset=location.hash==='#test'?E[0].t-10000-Date.now():0;
+const offset=location.hash==='#test'?E[0].t-10000-Date.now():location.hash==='#end'?E[E.length-1].t+HOLD-10000-Date.now():0;
+const end=document.createElement('div');end.id='end';document.body.appendChild(end);
+const black=document.createElement('div');black.id='black';document.body.appendChild(black);
+function ending(now){
+ const x=now-(E[E.length-1].t+HOLD);
+ if(x<0)return;
+ end.classList.add('on');
+ const html=x<360000?'HAPPY NEW YEAR<br>TO ALL COUNTRIES<small>Best wishes to all of you</small>':'THANKS FOR WATCHING';
+ if(end.dataset.h!==html){end.dataset.h=html;end.innerHTML='<div>'+html+'</div>';}
+ if(x>=480000)black.classList.add('on');
+}
 function update(){
  const now=Date.now()+offset;
+ ending(now);
  let i=E.findIndex(e=>now<e.t+HOLD); if(i<0)i=E.length-1;
  const m=E[i],done=now>=m.t;
  document.querySelector('.main').classList.toggle('done',done);
