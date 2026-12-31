@@ -23,13 +23,13 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
 .counting{font-size:clamp(20px,3vw,46px);font-weight:900;margin-top:3.1vh}
 .subline{font:600 clamp(11px,1.15vw,18px) Arial,sans-serif;color:#aaa;margin-top:1.5vh}
 .sidebar{height:78%;min-height:420px;border-left:1px solid #292929;padding-left:clamp(16px,2.2vw,38px);display:flex;flex-direction:column;justify-content:center;gap:0}
-.side-head{font-size:clamp(15px,1.45vw,24px);font-weight:900;letter-spacing:.03em;margin-bottom:1.6vh}
-.side-item{padding:1.45vh 0 1.6vh;border-bottom:1px solid var(--line)}
+.side-head{font-size:clamp(14px,1.35vw,22px);font-weight:900;letter-spacing:.03em;margin-bottom:.7vh}
+.side-item{padding:.85vh 0 .9vh;border-bottom:1px solid var(--line)}
 .side-name{font-size:clamp(16px,1.55vw,25px);font-weight:900;white-space:nowrap}
-.side-time{font:800 clamp(19px,2vw,32px) Arial,sans-serif;letter-spacing:.02em;margin-top:.65vh;font-variant-numeric:tabular-nums}
-.side-date{font:600 clamp(10px,.9vw,14px) Arial,sans-serif;color:#aaa;margin-top:.5vh;letter-spacing:.06em}
-.side-tag{font:700 clamp(9px,.8vw,13px) Arial,sans-serif;color:#858585;margin-top:.45vh}
-.bottom-note{font:700 clamp(9px,.85vw,13px) Arial,sans-serif;color:#777;letter-spacing:.1em;margin-top:2vh}
+.side-time{font:800 clamp(16px,1.75vw,29px) Arial,sans-serif;letter-spacing:.02em;margin-top:.35vh;font-variant-numeric:tabular-nums}
+.side-date{font:600 clamp(9px,.8vw,12px) Arial,sans-serif;color:#aaa;margin-top:.25vh;letter-spacing:.04em}
+.side-tag{font:700 clamp(8px,.72vw,11px) Arial,sans-serif;color:#858585;margin-top:.2vh}
+.bottom-note{font:700 clamp(8px,.75vw,11px) Arial,sans-serif;color:#777;letter-spacing:.08em;margin-top:.8vh}
 @media(max-width:850px){
  .layout{inset:5% 3%;grid-template-columns:minmax(0,1fr) 28%;gap:2.5%}
  .main-title{font-size:clamp(28px,4.2vw,54px);white-space:normal}
@@ -73,7 +73,7 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
  <div class="layout">
   <main class="main">
    <div class="eyebrow">NEW YEAR 2027 · AROUND THE WORLD</div>
-   <div class="main-title"><span id="mainCity">New York</span> New Year</div>
+   <div class="main-title"><span id="mainCity">Kiritimati</span> New Year</div>
    <div class="main-timer">
     <div class="main-unit"><div class="main-num" id="mDays">00</div><div class="main-label">DAYS</div></div>
     <div class="main-unit"><div class="main-num" id="mHours">00</div><div class="main-label">HOURS</div></div>
@@ -81,13 +81,16 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
     <div class="main-unit"><div class="main-num" id="mSecs">00</div><div class="main-label">SEC</div></div>
    </div>
    <div id="greet">HAPPY NEW YEAR<br>2027</div>
-   <div class="counting" id="mainCaption">Counting down for: New York</div>
-   <div class="subline">UNITED STATES · EASTERN TIME</div>
+   <div class="counting" id="mainCaption">Counting down for: Kiritimati</div>
+   <div class="subline">KIRIBATI · UTC+14</div>
   </main>
   <aside class="sidebar">
    <div class="side-head">NEXT TIME ZONES</div>
    <section class="side-item">
     <div class="side-name">🇦🇺 SYDNEY</div><div class="side-time" id="sydneyTimer">00:00:00:00</div><div class="side-date">DAYS : HRS : MINS : SECS</div><div class="side-tag">AUSTRALIA · UTC+11</div>
+   </section>
+   <section class="side-item">
+    <div class="side-name">🇳🇿 NEW ZEALAND</div><div class="side-time" id="nzTimer">00:00:00:00</div><div class="side-date">DAYS : HRS : MINS : SECS</div><div class="side-tag">AUCKLAND · UTC+13</div>
    </section>
    <section class="side-item">
     <div class="side-name">🇧🇩 BANGLADESH</div><div class="side-time" id="bdTimer">00:00:00:00</div><div class="side-date">DAYS : HRS : MINS : SECS</div><div class="side-tag">DHAKA · UTC+6</div>
@@ -114,8 +117,9 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
 
 <script>
 const zones=[
- {id:'main',tz:'America/New_York'},
+ {id:'main',tz:'Pacific/Kiritimati'},
  {id:'sydneyTimer',tz:'Australia/Sydney'},
+ {id:'nzTimer',tz:'Pacific/Auckland'},
  {id:'bdTimer',tz:'Asia/Dhaka'},
  {id:'indiaTimer',tz:'Asia/Kolkata'},
  {id:'hkTimer',tz:'Asia/Hong_Kong'}
@@ -144,7 +148,7 @@ const pad=n=>String(n).padStart(2,'0');
 const testEnd=Date.now()+10000;
 function update(){
  const now=Date.now();
- const mainTarget=location.hash==='#test'?testEnd:targetForNewYear('America/New_York',new Date(now));
+ const mainTarget=location.hash==='#test'?testEnd:targetForNewYear('Pacific/Kiritimati',new Date(now));
  if(mainTarget<=now)document.querySelector('.main').classList.add('done');
  const p=partsFor(mainTarget-now);
  document.getElementById('mDays').textContent=pad(p.d);
