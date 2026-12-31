@@ -102,7 +102,7 @@ const E=Z.map(([n,tz])=>({n,t:midnight(tz)}));
 const pad=n=>String(n).padStart(2,'0');
 const parts=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(pad)};
 const $=id=>document.getElementById(id);
-const HOLD=60000; // greeting stays 1 minute, then the next country moves up
+const HOLD=180000; // greeting stays 3 minutes, then the next country moves up
 const offset=location.hash==='#test'?E[0].t-10000-Date.now():0;
 function update(){
  const now=Date.now()+offset;
