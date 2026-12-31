@@ -54,6 +54,13 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
 .done #greet{display:block}
 
 
+.sidebar{height:100%;min-height:0}
+.side-item{padding:.5vh 0}
+.side-time{font-size:clamp(14px,min(1.75vw,3vh),29px)}
+.side-name{font-size:clamp(13px,min(1.55vw,2.6vh),25px)}
+.side-item{padding:.3vh 0}
+.side-time{font-size:clamp(13px,min(1.75vw,2.6vh),29px)}
+.side-name{font-size:clamp(12px,min(1.55vw,2.3vh),25px)}
 </style>
 </head>
 <body>
@@ -62,7 +69,7 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
  <div class="layout">
   <main class="main">
    <div class="eyebrow">NEW YEAR 2027 · AROUND THE WORLD</div>
-   <div class="main-title"><span id="mainCity">Kiritimati</span> New Year</div>
+   <div class="main-title"><span id="mainCity">New Zealand</span> New Year</div>
    <div class="main-timer">
     <div class="main-unit"><div class="main-num" id="mDays">00</div><div class="main-label">DAYS</div></div>
     <div class="main-unit"><div class="main-num" id="mHours">00</div><div class="main-label">HOURS</div></div>
@@ -70,25 +77,31 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
     <div class="main-unit"><div class="main-num" id="mSecs">00</div><div class="main-label">SEC</div></div>
    </div>
    <div id="greet">HAPPY NEW YEAR<br>2027</div>
-   <div class="counting" id="mainCaption">Counting down for: Kiritimati</div>
-   <div class="subline">KIRIBATI · UTC+14</div>
+   <div class="counting" id="mainCaption">Counting down for: New Zealand</div>
+   <div class="subline">AUCKLAND · UTC+13 · BD TIME 5:00 PM</div>
   </main>
   <aside class="sidebar">
    <div class="side-head">NEXT TIME ZONES</div>
    <section class="side-item">
-    <div class="side-name">🇳🇿 NEW ZEALAND</div><div class="side-time" id="nzTimer">00:00:00:00</div><div class="side-date">DAYS : HRS : MINS : SECS</div><div class="side-tag">AUCKLAND · UTC+13</div>
+    <div class="side-name">🇫🇯 FIJI</div><div class="side-time" id="fijiTimer">00:00:00:00</div><div class="side-tag">BD TIME 6:00 PM</div>
    </section>
    <section class="side-item">
-    <div class="side-name">🇦🇺 SYDNEY</div><div class="side-time" id="sydneyTimer">00:00:00:00</div><div class="side-date">DAYS : HRS : MINS : SECS</div><div class="side-tag">AUSTRALIA · UTC+11</div>
+    <div class="side-name">🇦🇺 SYDNEY</div><div class="side-time" id="sydneyTimer">00:00:00:00</div><div class="side-tag">BD TIME 7:00 PM</div>
    </section>
    <section class="side-item">
-    <div class="side-name">🇧🇩 BANGLADESH</div><div class="side-time" id="bdTimer">00:00:00:00</div><div class="side-date">DAYS : HRS : MINS : SECS</div><div class="side-tag">DHAKA · UTC+6</div>
+    <div class="side-name">🇯🇵 JAPAN</div><div class="side-time" id="japanTimer">00:00:00:00</div><div class="side-tag">BD TIME 9:00 PM</div>
    </section>
    <section class="side-item">
-    <div class="side-name">🇮🇳 INDIA</div><div class="side-time" id="indiaTimer">00:00:00:00</div><div class="side-date">DAYS : HRS : MINS : SECS</div><div class="side-tag">NEW DELHI · UTC+5:30</div>
+    <div class="side-name">🇭🇰 HONG KONG</div><div class="side-time" id="hkTimer">00:00:00:00</div><div class="side-tag">BD TIME 10:00 PM</div>
    </section>
    <section class="side-item">
-    <div class="side-name">🇭🇰 HONG KONG</div><div class="side-time" id="hkTimer">00:00:00:00</div><div class="side-date">DAYS : HRS : MINS : SECS</div><div class="side-tag">HONG KONG · UTC+8</div>
+    <div class="side-name">🇹🇭 THAILAND</div><div class="side-time" id="thaiTimer">00:00:00:00</div><div class="side-tag">BD TIME 11:00 PM</div>
+   </section>
+   <section class="side-item">
+    <div class="side-name">🇧🇩 BANGLADESH</div><div class="side-time" id="bdTimer">00:00:00:00</div><div class="side-tag">BD TIME 12:00 AM</div>
+   </section>
+   <section class="side-item">
+    <div class="side-name">🇮🇳 INDIA</div><div class="side-time" id="indiaTimer">00:00:00:00</div><div class="side-tag">BD TIME 12:30 AM</div>
    </section>
    <div class="bottom-note">LIVE WORLD COUNTDOWN · 2027</div>
   </aside>
@@ -97,12 +110,14 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
 
 <script>
 const zones=[
- {id:'main',tz:'Pacific/Kiritimati'},
+ {id:'main',tz:'Pacific/Auckland'},
+ {id:'fijiTimer',tz:'Pacific/Fiji'},
  {id:'sydneyTimer',tz:'Australia/Sydney'},
- {id:'nzTimer',tz:'Pacific/Auckland'},
+ {id:'japanTimer',tz:'Asia/Tokyo'},
+ {id:'hkTimer',tz:'Asia/Hong_Kong'},
+ {id:'thaiTimer',tz:'Asia/Bangkok'},
  {id:'bdTimer',tz:'Asia/Dhaka'},
- {id:'indiaTimer',tz:'Asia/Kolkata'},
- {id:'hkTimer',tz:'Asia/Hong_Kong'}
+ {id:'indiaTimer',tz:'Asia/Kolkata'}
 ];
 function targetForNewYear(tz,now){
  // Get the current calendar year in the selected time zone, then create Jan 1
@@ -128,7 +143,7 @@ const pad=n=>String(n).padStart(2,'0');
 const testEnd=Date.now()+10000;
 function update(){
  const now=Date.now();
- const mainTarget=location.hash==='#test'?testEnd:targetForNewYear('Pacific/Kiritimati',new Date(now));
+ const mainTarget=location.hash==='#test'?testEnd:targetForNewYear('Pacific/Auckland',new Date(now));
  if(mainTarget<=now)document.querySelector('.main').classList.add('done');
  const p=partsFor(mainTarget-now);
  document.getElementById('mDays').textContent=pad(p.d);
