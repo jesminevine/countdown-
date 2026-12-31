@@ -53,17 +53,6 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
 .done .main-title,.done .main-timer,.done .counting{display:none}
 .done #greet{display:block}
 
-/* YouTube playlist music panel */
-.music-launch{position:fixed;left:16px;bottom:16px;z-index:20;border:1px solid #777;background:rgba(12,12,12,.92);color:#fff;padding:10px 15px;border-radius:999px;font:700 13px Arial,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 2px 14px #000}
-.music-panel{position:fixed;left:16px;bottom:62px;z-index:21;width:min(320px,calc(100vw - 32px));padding:10px;background:rgba(8,8,8,.96);border:1px solid #555;border-radius:12px;box-shadow:0 5px 24px #000;display:none}
-.music-panel.open{display:block}
-.music-panel.playing-hidden{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease}
-.music-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font:700 12px Arial,sans-serif;letter-spacing:.08em;color:#fff}
-.music-close{background:#292929;border:1px solid #666;color:#fff;border-radius:6px;padding:5px 9px;font:700 12px Arial,sans-serif}
-.music-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:7px;background:#000}
-.music-help{font:11px/1.4 Arial,sans-serif;color:#bbb;margin-top:7px}
-@media(max-width:600px){.music-launch{left:10px;bottom:10px;padding:9px 12px}.music-panel{left:10px;bottom:54px;width:min(300px,calc(100vw - 20px))}}
-.music-launch.music-hidden{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease}
 
 </style>
 </head>
@@ -104,15 +93,6 @@ body{font-family:Impact,"Arial Narrow",Arial,sans-serif}
    <div class="bottom-note">LIVE WORLD COUNTDOWN · 2027</div>
   </aside>
  </div>
-</div>
-
-<button class="music-launch" id="musicLaunch" type="button" aria-expanded="false">♫ PLAYLIST MUSIC</button>
-<div class="music-panel" id="musicPanel" aria-hidden="true">
- <div class="music-panel-head"><span>NEW YEAR PLAYLIST</span><button class="music-close" id="musicClose" type="button">CLOSE</button></div>
- <iframe class="music-frame" id="musicFrame" title="YouTube music playlist"
-  data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLWeGaC5eAEeQ&autoplay=1&mute=0&playsinline=1&rel=0&enablejsapi=1"
-  allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
- <div class="music-help">Autoplay is requested when the countdown page opens. If your browser blocks autoplay, tap Play once. Keep this panel open while streaming.</div>
 </div>
 
 <script>
@@ -165,61 +145,11 @@ function update(){
 update();setInterval(update,250);
 </script>
 <script>
-const bgv=document.getElementById('bg');bgv.muted=true;
+const bgv=document.getElementById('bg');
+bgv.muted=true;
 const playBg=()=>bgv.paused&&bgv.play().catch(()=>{});
-playBg();['click','touchstart','visibilitychange'].forEach(e=>document.addEventListener(e,playBg));
-
-const musicPanel=document.getElementById('musicPanel');
-const musicLaunch=document.getElementById('musicLaunch');
-const musicFrame=document.getElementById('musicFrame');
-function openMusic(){
- if(!musicFrame.src) musicFrame.src=musicFrame.dataset.src;
- musicPanel.classList.add('open');musicPanel.setAttribute('aria-hidden','false');
- musicLaunch.setAttribute('aria-expanded','true');
-}
-function closeMusic(){
- musicPanel.classList.remove('open');musicPanel.setAttribute('aria-hidden','true');
- musicLaunch.setAttribute('aria-expanded','false');
-}
-let hideMusicUiTimer=null;
-function onPlaylistPlaying(){
- // Once YouTube confirms playback, leave the controls visible for 10 seconds,
- // then fade away the playlist button and player panel without stopping audio.
- clearTimeout(hideMusicUiTimer);
- hideMusicUiTimer=setTimeout(()=>{
-  musicLaunch.classList.add('music-hidden');
-  musicPanel.classList.add('playing-hidden');
- },10000);
-}
-function onPlaylistPaused(){
- clearTimeout(hideMusicUiTimer);
- musicLaunch.classList.remove('music-hidden');
- musicPanel.classList.remove('playing-hidden');
-}
-let playlistPlayer=null;
-function setupPlaylistPlayer(){
- if(!window.YT || !YT.Player || playlistPlayer) return;
- playlistPlayer=new YT.Player('musicFrame',{
-  events:{
-   onStateChange:(event)=>{
-    if(event.data===YT.PlayerState.PLAYING) onPlaylistPlaying();
-    else if(event.data===YT.PlayerState.PAUSED || event.data===YT.PlayerState.ENDED || event.data===YT.PlayerState.CUED) onPlaylistPaused();
-   }
-  }
- });
-}
-window.onYouTubeIframeAPIReady=setupPlaylistPlayer;
-const ytApi=document.createElement('script');
-ytApi.src='https://www.youtube.com/iframe_api';
-document.head.appendChild(ytApi);
-musicLaunch.addEventListener('click',()=>{
- if(musicLaunch.classList.contains('music-hidden')) return;
- musicPanel.classList.contains('open')?closeMusic():openMusic();
-});
-document.getElementById('musicClose').addEventListener('click',closeMusic);
-// Request playlist autoplay as soon as the countdown page loads.
-openMusic();
-
+playBg();
+['click','touchstart','visibilitychange'].forEach(e=>document.addEventListener(e,playBg));
 </script>
 </body>
 </html>
